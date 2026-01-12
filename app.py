@@ -1,14 +1,17 @@
 from flask import Flask, render_template, request, jsonify
 from flask_bcrypt import Bcrypt
+import os
 import jwt
 import datetime
 from functools import wraps
 import sqlite3
 from contextlib import contextmanager
 
+import os
+
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'your-secret-key-change-this-in-production'
-app.config['DATABASE'] = 'task_manager.db'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'your-secret-key-change-this-in-production')
+app.config['DATABASE'] = os.environ.get('DATABASE', 'task_manager.db')
 bcrypt = Bcrypt(app)
 
 # Database connection context manager
@@ -119,7 +122,7 @@ def login():
     
     token = jwt.encode({
         'email': email,
-        'exp': datetime.datetime.utcnow() + datetime.timedelta(hours=24)
+        'exp': datetime.datetime.now(datetime.UTC) + datetime.timedelta(hours=24)
     }, app.config['SECRET_KEY'], algorithm='HS256')
     
     return jsonify({'token': token, 'message': 'Login successful'}), 200
@@ -194,5 +197,4 @@ def delete_task(current_user, task_id):
 
 if __name__ == '__main__':
     print("Starting Flask application...")
-    print("Open your browser and go to: http://localhost:5000")
-    app.run(debug=True, host='127.0.0.1', port=5000)
+    app.run(debug=False, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
