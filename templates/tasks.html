@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks - Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tasks.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✅ My Tasks</h1>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+        
+        <div class="task-form">
+            <form id="taskForm">
+                <div class="form-row">
+                    <input type="text" id="taskInput" placeholder="Enter a new task..." required>
+                    <button type="submit" class="add-btn">Add Task</button>
+                </div>
+            </form>
+        </div>
+        
+        <div class="tasks-list">
+            <div id="tasksList"></div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/task.js') }}"></script>
+</body>
+</html>
